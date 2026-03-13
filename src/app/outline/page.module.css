@@ -1,0 +1,450 @@
+.outlineGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.outlineCard {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  min-height: 360px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.outlineCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  z-index: 10;
+}
+.draggingOver {
+  border: 2px dashed var(--primary);
+  opacity: 0.8;
+}
+.cardTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.pageInfo { display: flex; align-items: center; gap: 8px; }
+.pageNumber {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ccc;
+  font-family: 'Inter', sans-serif;
+}
+.pageType {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.cover { color: #FF4D4F; background: #FFF1F0; }
+.content { color: #8c8c8c; background: #f5f5f5; }
+.cardControls {
+  display: flex;
+  gap: 8px;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+.outlineCard:hover .cardControls { opacity: 1; }
+.dragHandle { cursor: grab; padding: 2px; }
+.dragHandle:active { cursor: grabbing; }
+.iconBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  padding: 2px;
+  transition: color 0.2s;
+}
+.iconBtn:hover { color: #FF4D4F; }
+.textareaPaper {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333;
+  resize: none;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+.textareaPaper:focus { outline: none; }
+.wordCount {
+  text-align: right;
+  font-size: 11px;
+  color: #ddd;
+  margin-top: auto;
+}
+.addCard {
+  border: 2px dashed #eee;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 360px;
+  color: #ccc;
+  transition: all 0.2s;
+  border-radius: 8px;
+}
+.addCard:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(255, 36, 66, 0.02);
+}
+.addContent { text-align: center; }
+.addIcon { font-size: 32px; font-weight: 300; margin-bottom: 8px; }
+
+/* Style selector */
+.styleSection {
+  max-width: 1400px;
+  margin: 0 auto 32px;
+  padding: 0 20px;
+}
+.styleSectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.styleSectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+.styleSectionHint {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+.styleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.styleCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid #f0f0f0;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.styleCard:hover {
+  border-color: #ddd;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.styleCardActive {
+  border-color: var(--primary);
+  background: #FFF5F6;
+}
+.styleCardActive:hover {
+  border-color: var(--primary);
+}
+.stylePreview {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.styleInfo {
+  flex: 1;
+  min-width: 0;
+}
+.styleName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.styleDesc {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.styleCheck {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Tab bar */
+.tabBar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 3px;
+  width: fit-content;
+}
+.tabBtn {
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: all 0.2s;
+  position: relative;
+}
+.tabBtn:hover { color: var(--text-main); }
+.tabActive {
+  background: white;
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.activeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Skill panel */
+.skillPanel { min-height: 120px; }
+.emptySkill {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-sub);
+  font-size: 14px;
+}
+.emptyHint {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #bbb;
+}
+.emptyHint code {
+  background: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+/* Skill list */
+.skillList { display: flex; flex-direction: column; gap: 8px; }
+.skillItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.skillItem:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(255,36,66,0.08);
+}
+.skillItemIcon { font-size: 28px; }
+.skillItemInfo { flex: 1; min-width: 0; }
+.skillItemName { font-size: 14px; font-weight: 600; color: var(--text-main); }
+.skillItemDesc {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skillItemMeta {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #aaa;
+}
+.skillArrow { font-size: 18px; color: #ccc; }
+
+/* Active skill banner */
+.activeSkillBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #FFF5F6, #FFF0F5);
+  border: 1px solid rgba(255,36,66,0.15);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.activeSkillInfo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.skillBadge {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--primary);
+  color: white;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.activeSkillName { font-size: 14px; font-weight: 600; color: var(--text-main); }
+.artistBadge {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: #E6F4FF;
+  color: #1890FF;
+  border-radius: 4px;
+}
+.clearBtn {
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-sub);
+  transition: all 0.2s;
+}
+.clearBtn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Example images */
+.exampleSection { margin-bottom: 20px; }
+.exampleTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+.exampleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+}
+.exampleThumb {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.exampleThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Artist selector */
+.artistSection { margin-top: 4px; }
+.artistTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+.artistHint { font-weight: 400; font-size: 11px; color: var(--text-sub); }
+.artistGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+.artistCard {
+  padding: 10px 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: white;
+}
+.artistCard:hover {
+  border-color: #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.artistCardActive {
+  border-color: var(--primary);
+  background: #FFF5F6;
+}
+.artistName { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.artistDesc { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+.artistBestFor {
+  font-size: 10px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* Ratio selector */
+.ratioBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.ratioLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-right: 4px;
+}
+.ratioBtn {
+  padding: 6px 14px;
+  border: 1px solid #eee;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ratioBtn:hover {
+  border-color: #ddd;
+  color: var(--text-main);
+}
+.ratioBtnActive {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #FFF5F6;
+}
+.ratioDesc {
+  font-size: 10px;
+  font-weight: 400;
+  color: #bbb;
+}
+.ratioBtnActive .ratioDesc {
+  color: var(--primary);
+  opacity: 0.7;
+}
